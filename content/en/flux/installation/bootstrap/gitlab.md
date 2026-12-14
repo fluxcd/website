@@ -34,6 +34,21 @@ If the `GITLAB_TOKEN` env var is not set, the bootstrap command will prompt you 
 
 You can also supply the token using a pipe e.g. `echo "<gl-token>" | flux bootstrap gitlab`.
 
+{{% alert color="info" title="GitLab fine-grained PAT" %}}
+Bootstrap can be run with a GitLab fine-grained personal access token,
+for projects that are created ahead of time, when using `--deploy-token-auth`.
+
+The fine-grained PAT must be generated with the following permissions:
+
+- `Project` -> `Read`
+- `Code` -> `Download` and `Push`
+- `Deploy Token` -> `Read`, `Create` and `Delete`
+
+The `Deploy Token` -> `Delete` permission is not used by the first bootstrap run,
+it is required when re-running the bootstrap command, to replace the deploy token
+created by the previous run.
+{{% /alert %}}
+
 ## GitLab Personal Account
 
 Run the bootstrap for a project on your personal GitLab account:
