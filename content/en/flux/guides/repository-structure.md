@@ -8,6 +8,9 @@ weight: 10
 This guide walks you through several approaches of organizing repositories
 for a smooth GitOps experience with Flux.
 
+For running these layouts across multiple clusters, including hub-and-spoke and promotion
+strategies, see [Multi-cluster deployments](/flux/guides/multi-cluster/).
+
 ## Monorepo
 
 In a monorepo approach you would store all your Kubernetes manifests in a single Git repository.
