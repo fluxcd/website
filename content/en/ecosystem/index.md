@@ -108,6 +108,7 @@ is missing, feel free to send a PR to add it.
 | [brainfair/flux2-bitbucketpipeline-dispatcher](https://github.com/brainfair/flux2-bitbucketpipeline-dispatcher) | A middleware that triggers Flux promotion pipelines for BitBucket Cloud.                    | [README](https://github.com/brainfair/flux2-bitbucketpipeline-dispatcher#readme)            |
 | [moon-hex/kustomize-navigator](https://github.com/moon-hex/kustomize-navigator)                                 | VS Code extension for intelligent navigation and diagnostics in Kustomize/Flux GitOps repos | [README](https://github.com/moon-hex/kustomize-navigator#readme)                            |
 | [oscarwest/vscode-flux-helm-intellisense](https://github.com/oscarwest/vscode-flux-helm-intellisense)           | VS Code extension with chart-aware IntelliSense and diagnostics for Flux `HelmRelease` values | [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=WestTechnologyConsultingAB.vscode-flux-helm-intellisense) |
+| [nodecode-ai/nodecode](https://github.com/nodecode-ai/nodecode)                                                 | Terminal coding agent with a built-in MCP client: its read-only Kubernetes cell (`nodecode add nc://kubectl`) reads Flux Kustomizations, HelmReleases, events and controller logs to explain why a reconciliation is not ready. | [Documentation](https://nodecode.ai/docs/install)                                           |
 
 </div>
 
