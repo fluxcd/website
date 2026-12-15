@@ -43,25 +43,32 @@ Helm client:
 helm repo add traefik https://helm.traefik.io/traefik
 helm install my-traefik traefik/traefik \
   --version 9.18.2 \
-  --namespace traefik
+  --namespace traefik \
 ```
 
 Flux client:
 
 ```sh
-flux create source helm traefik --url https://helm.traefik.io/traefik --namespace traefik
+flux create source helm traefik --url https://helm.traefik.io/traefik \
+  --namespace traefik \
+  --export > helmrepo.yaml
 flux create helmrelease my-traefik --chart traefik \
   --source HelmRepository/traefik \
   --chart-version 9.18.2 \
-  --namespace traefik
+  --namespace traefik \
+  --export > helmrelease.yaml
 ```
 
-The main difference is that the Flux client will not imperatively create resources in the cluster.
-Instead, these commands create Custom Resource *files*, which are committed to version control
-as instructions only (note: you may use the `--export` flag to manage any file edits with
-finer grained control before pushing to version control).
-Separately, the Flux Helm Controller automatically reconciles these instructions
-with the running state of your cluster based on your configured rules.
+The `--export` flag is what makes the difference here. With `--export`, the Flux client
+prints the Custom Resources as YAML instead of applying them, so you can save them as
+files, review or edit them, and commit them to version control as instructions only.
+The Flux controllers then reconcile those instructions with the running state of your
+cluster based on your configured rules.
+
+Without `--export`, `flux create` behaves more like the Helm client: it creates or
+updates the resources directly in your cluster, and the controllers start reconciling
+them right away. That can be a fine way to try things out, but the GitOps workflow
+described on this page is the one that uses `--export` and keeps the definitions in Git.
 
 Let's check out what the Custom Resource files look like:
 
