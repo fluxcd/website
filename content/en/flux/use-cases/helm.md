@@ -43,7 +43,7 @@ Helm client:
 helm repo add traefik https://helm.traefik.io/traefik
 helm install my-traefik traefik/traefik \
   --version 9.18.2 \
-  --namespace traefik \
+  --namespace traefik
 ```
 
 Flux client:
