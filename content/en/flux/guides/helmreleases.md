@@ -307,6 +307,41 @@ The pros of using a chart reference are:
 **Note**: When switching from a `.chart.spec` to a `.chartRef`, the old `HelmChart`
 resource is garbage collected by the helm-controller.
 
+## Keep Helm repository references in sync with Kustomize
+
+When you add a `namePrefix` or `nameSuffix` to a `HelmRepository`, Kustomize
+also needs to update the chart source in the `HelmRelease`. Define the
+reference in `kustomizeconfig.yaml`:
+
+```yaml
+nameReference:
+  - kind: HelmRepository
+    group: source.toolkit.fluxcd.io
+    fieldSpecs:
+      - kind: HelmRelease
+        group: helm.toolkit.fluxcd.io
+        path: spec/chart/spec/sourceRef/name
+```
+
+For example, put a `HelmRepository` named `podinfo` in `repository.yaml` and a
+`HelmRelease` that refers to it in `release.yaml`. Use the same namespace for
+both resources. Load the configuration in `kustomization.yaml`:
+
+```yaml
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namePrefix: staging-
+resources:
+  - repository.yaml
+  - release.yaml
+configurations:
+  - kustomizeconfig.yaml
+```
+
+Run `kustomize build .` and check that the repository name and the release's
+`spec.chart.spec.sourceRef.name` both read `staging-podinfo`. The chart name
+in `spec.chart.spec.chart` stays `podinfo`.
+
 ## Reacting immediately to changes in referenced Secrets and ConfigMaps
 
 To trigger a Helm release upgrade when changes occur in referenced
