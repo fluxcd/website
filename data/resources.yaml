@@ -14,6 +14,11 @@ resources:
   # and enter the link to the resource. Once you do that, select any thumbnail url of choice to use.
 
 
+  - url: https://justrunme.com/guides/argocd-vs-flux/
+    title: "Argo CD vs Flux in 2026: a hands-on comparison"
+    date: "2026-10-22"
+    type: article
+    thumbnail_url: "https://justrunme.com/og/guides/argocd-vs-flux.jpg?v=f4e17edead"
   - youtube: 3bLonriwi6g
     title: "Stairway To GitOps (feat. Production at Morgan Stanley) - Tiffany Wang & Simon Bourassa"
     date: "2026-02-17"
